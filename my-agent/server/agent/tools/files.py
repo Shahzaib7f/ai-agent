@@ -99,7 +99,24 @@ def write_file(args: WriteFileArgs) -> str:
     return f"Wrote {len(args.content)} characters to {args.path}"
 
 
-# REGISTER THE THREE TOOLS
+# TOOL 4: DELETE FILE
+
+
+class DeleteFileArgs(BaseModel):
+    path: str = Field(
+        description="The file, relative to the workspace"
+    )
+
+
+def delete_file(args: DeleteFileArgs) -> str:
+    file = safe_path(args.path)
+    if not file.is_file():
+        return f"There is no file called {args.path}"
+    file.unlink()
+    return f"Deleted {args.path}"
+
+
+# REGISTER THE FOUR TOOLS
 
 
 list_files_tool = Tool(
@@ -126,4 +143,14 @@ write_file_tool = Tool(
     ),
     args=WriteFileArgs,
     execute=write_file,
+    needs_approval=True,
+)
+
+
+delete_file_tool = Tool(
+    name="delete_file",
+    description="Delete one file in the workspace. This can't be undone",
+    args=DeleteFileArgs,
+    execute=delete_file,
+    needs_approval=True,
 )
