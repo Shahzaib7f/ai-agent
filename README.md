@@ -2,10 +2,15 @@
 
 The code for week 8 of the FDE Program. We build an AI agent in Python, one lecture at a time, with no agent framework. The chat page is in React and comes ready-made.
 
+## Theory Questions & Answers
+
+All theoretical questions and answers for the AI Agent Practice exercises (Sections 1–8: Change one thing at a time, Tools, Evals, The agent loop, Judges and multi-turn evals, Files and safety, Context and memory limits, and Human approval) are available in [`theory-answers.txt`](theory-answers.txt).
+
 ## Folders
 
-| Folder | What's in it |
+| Folder / File | What's in it |
 | --- | --- |
+| [`theory-answers.txt`](theory-answers.txt) | Complete answers to all theoretical practice questions (Sections 1–8). |
 | `00-starter` | The starting point: a chat page and a small server. The agent only repeats what you say. |
 | `01-intro-to-agents` | Lecture 1 finished: the server sends your message to a model and returns its reply. |
 
